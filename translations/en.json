@@ -1,0 +1,25 @@
+{
+    "bottomNavBar":{
+        "darshan":"Darshan",
+        "wallpaper":"Wallpaper",
+        "songs":"Songs"
+    },
+    "wallpaperTab":{
+         "download":"Download",
+         "shivaWallpapers":"Shiva Wallpapers"
+    },
+    "songsTab":{
+       },
+    "darshanTab":{
+     
+    },
+    "common": {
+        "mo": "Mo",
+        "tu": "Tu",
+        "we": "We",
+        "th": "Th",
+        "fr": "Fr",
+        "sa": "Sa",
+        "su": "Su"
+    }
+}

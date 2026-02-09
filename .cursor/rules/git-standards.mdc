@@ -1,0 +1,31 @@
+---
+description: Git commit and branch naming conventions
+alwaysApply: true
+---
+
+# Git Standards
+
+## Commit Format
+
+```
+<type>(<scope>): <subject>
+```
+
+**Types**: `feat`, `fix`, `refactor`, `chore`, `docs`, `style`, `test`, `perf`
+
+**Examples**:
+```
+feat(home): add yoga session timer
+fix(profile): fix avatar upload crash
+refactor(router): simplify navigation logic
+chore(deps): update riverpod to latest
+```
+
+## Branch Naming
+
+```
+feature/description
+fix/description
+refactor/description
+chore/description
+```

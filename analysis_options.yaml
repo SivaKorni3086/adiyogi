@@ -1,0 +1,27 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude: [build/**, lib/**/*.g.dart, lib/**/*.freezed.dart]
+  language:
+    strict-inference: true
+
+  errors:
+    invalid_annotation_target: ignore
+    body_might_complete_normally_nullable: ignore
+    always_use_package_imports: error
+    inference_failure_on_function_return_type: warning
+    must_be_immutable: error
+    avoid_print: warning
+    collection_methods_unrelated_type: error
+    unused_element: ignore
+    unrelated_type_equality_checks: error
+
+linter:
+  rules:
+    avoid_relative_lib_imports: true
+    avoid_print: true
+    unawaited_futures: true
+    always_use_package_imports: true
+    always_declare_return_types: true
+    collection_methods_unrelated_type: true
+    unrelated_type_equality_checks: true

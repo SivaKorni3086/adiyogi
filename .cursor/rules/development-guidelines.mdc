@@ -1,0 +1,89 @@
+---
+description: Core development guidelines for the Adiyogi Flutter app (adapted from miracle-app)
+alwaysApply: true
+---
+
+# Adiyogi Development Guidelines
+
+## Important
+- For complex requirements, features, or changes: **ALWAYS ask clarification questions** before making code changes. Interview the user with relevant questions to avoid issues.
+
+## 1. Widgets
+- **Prefer HookConsumerWidget** (avoid StatelessWidget/StatefulWidget when state or providers are needed)
+- Use `ConsumerWidget` only when hooks are not needed
+
+```dart
+class MyWidget extends HookConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = useState(0);
+    return const SizedBox();
+  }
+}
+```
+
+## 2. State Management (Riverpod)
+- **ALWAYS use `@Riverpod()`** — never `@riverpod` (see riverpod-annotation rule)
+- `ref.watch` → reactive updates in build methods
+- `ref.read` → callbacks, notifiers, one-time reads
+- **NEVER** use `ref.watch` inside notifiers or callbacks
+
+## 3. Logging
+- **Never use `print()` or `debugPrint()`**
+- Use `talker` loggers from the logging setup
+
+```dart
+talker.info('General log');
+talker.error('API failed', error, stackTrace);
+```
+
+## 4. Navigation
+- Use **GoRouter** for all navigation (defined in `lib/common/router/app_router.dart`)
+- New screens must be registered in the router
+- Use `context.go()`, `context.push()`, `context.pop()` for navigation
+
+```dart
+context.go(AppRoutePaths.home);
+context.push(AppRoutePaths.explore);
+```
+
+## 5. Internationalization (i18n)
+1. Add key/value pairs in `translations/en.json`
+2. Run code generation to produce Dart files in `lib/translations_generated/`
+3. Access with `t.key` syntax
+4. **Never hardcode user-facing strings**
+
+```dart
+Text(t.home.welcomeMessage)  // ✅
+Text('Welcome')              // ❌
+```
+
+## 6. Styling & Theming
+- Use theme extensions for text and color styles
+- **Avoid** hardcoded `TextStyle`, `Color`, or `fontSize` values
+
+```dart
+Text('Hello', style: context.textTheme.bodyLarge)
+Container(color: context.colorScheme.primary)
+```
+
+## 7. Code Generation
+- Run `build_runner` after adding annotations (freezed, json_serializable, riverpod_generator) or modifying translations
+- **Never edit generated files** (`.g.dart`, `.freezed.dart`) manually
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+## 8. Performance
+- Expensive calculations: `useMemoized(() => compute(), [deps])`
+- Complex/animated widgets: wrap in `RepaintBoundary`
+- Lists: use `ListView.builder` (never `ListView` with children for large lists)
+- Dispose resources properly
+
+## 9. Key Files & Locations
+- `pubspec.yaml`: Dependencies and assets
+- `translations/en.json`: i18n strings
+- `lib/common/router/app_router.dart`: Route definitions
+- `lib/main.dart`: App entry point
+- `lib/common/widgets/`: Reusable UI components

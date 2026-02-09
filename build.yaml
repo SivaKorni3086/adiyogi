@@ -1,0 +1,39 @@
+targets:
+  $default:
+    sources:
+      - "translations/*.json"
+      - "lib/**/*.dart"
+      - "test/**/*.dart"
+
+    builders:
+      slang_build_runner:
+        options:
+          base_locale: en
+          namespaces: false
+          fallback_strategy: base_locale
+          input_directory: translations
+          input_file_pattern: .json
+          output_directory: lib/translations_generated
+          output_file_name: translations.g.dart
+          flutter_integration: true
+          translate_var: t
+          param_case: camel
+          lazy: true
+          string_interpolation: double_braces
+          translation_overrides: true
+
+      json_serializable:
+        options:
+          any_map: false
+          checked: false
+          constructor: ""
+          create_factory: true
+          create_field_map: false
+          create_per_field_to_json: false
+          create_to_json: true
+          disallow_unrecognized_keys: false
+          explicit_to_json: false
+          field_rename: none
+          generic_argument_factories: false
+          ignore_unannotated: false
+          include_if_null: true

@@ -1,0 +1,39 @@
+---
+description: Enforce @Riverpod() annotation instead of @riverpod in all Dart files
+alwaysApply: true
+---
+
+# Riverpod Annotation Convention
+
+## Rule: NEVER use `@riverpod` (lowercase). ALWAYS use `@Riverpod()` from `riverpod_annotation`.
+
+The project uses `riverpod_annotation` package. All providers must use the class-based annotation `@Riverpod()` (with parentheses), never the shorthand `@riverpod`.
+
+### Why?
+- `@Riverpod()` allows configuration (keepAlive, dependencies) and is explicit
+- Consistent annotation style across the entire codebase
+- Avoids mixing shorthand and explicit annotation styles
+
+### Examples
+
+```dart
+// ❌ BAD — never use lowercase @riverpod
+@riverpod
+GoRouter appRouter(AppRouterRef ref) { ... }
+
+// ✅ GOOD — always use @Riverpod()
+@Riverpod()
+GoRouter appRouter(AppRouterRef ref) { ... }
+
+// ✅ GOOD — with keepAlive configuration
+@Riverpod(keepAlive: true)
+GoRouter appRouter(AppRouterRef ref) { ... }
+```
+
+### Import
+
+Always import from `riverpod_annotation`:
+
+```dart
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+```

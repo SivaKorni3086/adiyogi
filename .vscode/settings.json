@@ -1,0 +1,41 @@
+{
+  "yaml.schemaStore.enable": false,
+  "dart.analysisExcludedFolders": [
+    ".dart_tool/",
+    ".fvm/",
+    ".idea/",
+    "build/",
+    "ios/",
+    "android/"
+  ],
+  "dart.debugSdkLibraries": true,
+  "dart.devToolsReuseWindows": true,
+  "dart.env": {},
+  "git.verboseCommit": true,
+  "git.branchProtection": [
+    "main"
+  ],
+  "dart.flutterSdkPath": ".fvm/versions/3.38.5",
+  "patrol.additionalArgs": [
+    "--dart-define-from-file=.env.uat",
+    "-d emulator-5554"
+  ],
+  "[dart]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnType": true,
+    "editor.rulers": [
+      90
+    ],
+    "editor.selectionHighlight": false,
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "editor.suggestSelection": "first",
+    "editor.tabCompletion": "onlySnippets",
+    "editor.wordBasedSuggestions": "off"
+  },
+  "files.associations": {
+    ".env*": "plaintext"
+  },
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "makefile.configureOnOpen": false,
+  "dart.lineLength": 90
+}
